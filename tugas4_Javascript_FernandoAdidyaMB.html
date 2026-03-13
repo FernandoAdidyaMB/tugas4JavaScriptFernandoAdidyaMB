@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Sistem Manajemen Transportasi</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        h2 {
+            color: darkblue;
+        }
+        .pelanggan {
+            margin-bottom: 10px;
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <h2>Daftar Pelanggan yang Menyewa Kendaraan</h2>
+    <div id="output"></div>
+
+    <script>
+        // Class Kendaraan
+        class Kendaraan {
+            constructor(nama, jenis) {
+                this.nama = nama;
+                this.jenis = jenis;
+            }
+            infoKendaraan() {
+                return `${this.jenis} - ${this.nama}`;
+            }
+        }
+
+        // Subclass Mobil
+        class Mobil extends Kendaraan {
+            constructor(nama, kapasitas) {
+                super(nama, "Mobil");
+                this.kapasitas = kapasitas;
+            }
+            infoKendaraan() {
+                return `${super.infoKendaraan()} | Kapasitas: ${this.kapasitas} orang`;
+            }
+        }
+
+        // Subclass Motor
+        class Motor extends Kendaraan {
+            constructor(nama, cc) {
+                super(nama, "Motor");
+                this.cc = cc;
+            }
+            infoKendaraan() {
+                return `${super.infoKendaraan()} | Mesin: ${this.cc} cc`;
+            }
+        }
+
+        // Class Pelanggan
+        class Pelanggan {
+            constructor(nama, nomorTelepon) {
+                this.nama = nama;
+                this.nomorTelepon = nomorTelepon;
+                this.kendaraanDisewa = null;
+            }
+            sewaKendaraan(kendaraan) {
+                this.kendaraanDisewa = kendaraan;
+            }
+            infoPelanggan() {
+                return `${this.nama} (${this.nomorTelepon}) menyewa: ${this.kendaraanDisewa ? this.kendaraanDisewa.infoKendaraan() : "Belum menyewa"}`;
+            }
+        }
+
+        // Sistem Transportasi
+        class SistemTransportasi {
+            constructor() {
+                this.daftarPelanggan = [];
+            }
+            tambahPelanggan(pelanggan) {
+                this.daftarPelanggan.push(pelanggan);
+            }
+            tampilkanDaftarPelanggan() {
+                const outputDiv = document.getElementById("output");
+                outputDiv.innerHTML = "";
+                this.daftarPelanggan.forEach(p => {
+                    const div = document.createElement("div");
+                    div.className = "pelanggan";
+                    div.textContent = p.infoPelanggan();
+                    outputDiv.appendChild(div);
+                });
+            }
+        }
+
+        // Contoh penggunaan
+        const sistem = new SistemTransportasi();
+
+        const mobil1 = new Mobil("Toyota Avanza", 7);
+        const motor1 = new Motor("Honda Vario", 125);
+
+        const pelanggan1 = new Pelanggan("Budi", "08123456789");
+        const pelanggan2 = new Pelanggan("Siti", "08987654321");
+
+        pelanggan1.sewaKendaraan(mobil1);
+        pelanggan2.sewaKendaraan(motor1);
+
+        sistem.tambahPelanggan(pelanggan1);
+        sistem.tambahPelanggan(pelanggan2);
+
+        sistem.tampilkanDaftarPelanggan();
+    </script>
+</body>
+</html>
